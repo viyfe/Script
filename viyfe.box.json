@@ -1,7 +1,7 @@
 {
   "id": "weifv",
   "name": "杂七杂八",
-  "version": "1.0.8",
+  "version": "1.1.0",
   "author": "@viyfe",
   "icon": "https://raw.githubusercontent.com/Orz-3/mini/master/Color/appstore.png",
   "repo": "https://github.com/viyfe/Script",
@@ -303,6 +303,81 @@
       "icons": [
         "https://raw.githubusercontent.com/Orz-3/mini/master/Color/kugou.png",
         "https://raw.githubusercontent.com/Orz-3/mini/master/Color/kugou.png"
+      ]
+    },
+    {
+      "id": "meituan_daily",
+      "name": "美团日常任务",
+      "keys": [
+        "MT_ACCOUNTS",
+        "MT_TOKEN",
+        "MT_USER_ID",
+        "MT_UUID",
+        "MT_DRYRUN"
+      ],
+      "settings": [
+        {
+          "id": "MT_DRYRUN",
+          "name": "只读模式",
+          "val": false,
+          "type": "boolean",
+          "desc": "开启后只巡检不写入：不领币、不签到、不开箱、不喂食、不打卡。适合先验证抓取是否成功。"
+        },
+        {
+          "id": "MT_ACCOUNTS",
+          "name": "账号列表 (自动抓取)",
+          "val": "",
+          "type": "textarea",
+          "autoGrow": true,
+          "rows": 6,
+          "desc": "由 meituan.cookie.js 自动写入，无需手动编辑。\n格式：[{name,token,uid,uuid,host,updatedAt}]\n同 uid 会原地更新 token，新 uid 追加，最多保留 20 个。"
+        },
+        {
+          "id": "MT_TOKEN",
+          "name": "当前 token (只读)",
+          "val": "",
+          "type": "text",
+          "desc": "最后一个抓到的账号 token，单账号场景作为回退来源。"
+        },
+        {
+          "id": "MT_USER_ID",
+          "name": "当前 userid (只读)",
+          "val": "",
+          "type": "text",
+          "desc": "最后一个抓到的账号 userid。"
+        },
+        {
+          "id": "MT_UUID",
+          "name": "当前设备 uuid (只读)",
+          "val": "",
+          "type": "text",
+          "desc": "csecuuid，决定设备指纹。不要随意改动，否则可能触发风控。"
+        }
+      ],
+      "descs": [
+        {
+          "title": "抓取方式",
+          "content": "打开美团 App 任意页面（首页 / 我的 / 视频 / 笔笔返 / 鸡蛋）即可触发抓取。命中 game/content/npay/grocery-game/i.meituan.com 任一域名都会刷新 token，无需手动复制。"
+        },
+        {
+          "title": "多账号",
+          "content": "在同一台设备依次登录不同账号并各打开一次页面，脚本按 uid 去重追加，最多保留 20 个。"
+        },
+        {
+          "title": "执行时间",
+          "content": "cron 默认 10 9 * * *。任务按自然日刷新，一天一次即可；频繁重跑只会大量返回「已达上限」，不会多领。"
+        },
+        {
+          "title": "常见问题",
+          "content": "整轮大面积失败多为 token 过期，重新打开 App 抓一次即可。鸡蛋板块报未开通属正常，说明该账号没有该活动入口。"
+        }
+      ],
+      "author": "@yg",
+      "repo": "https://github.com/viyfe/Script",
+      "script": "https://raw.githubusercontent.com/USER/REPO/main/meituan.js",
+      "icons": [
+        "https://raw.githubusercontent.com/Orz-3/mini/master/Color/meituan.png",
+        "https://raw.githubusercontent.com/Orz-3/mini/master/Color/meituan.png"
       ]
     }
   ]
